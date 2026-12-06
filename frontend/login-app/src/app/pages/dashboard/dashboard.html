@@ -1,0 +1,59 @@
+
+<main class="dashboard-container">
+
+  <header class="dashboard-header">
+    <div class="brand">
+      <span class="brand-icon">🔐</span>
+      <span>Mi Sistema</span>
+    </div>
+
+    <button
+      class="logout-button"
+      type="button"
+      (click)="logout()"
+      [disabled]="loading()"
+    >
+      {{ loading() ? 'Cerrando...' : 'Cerrar sesión' }}
+    </button>
+  </header>
+
+  <section class="welcome-section">
+
+    <div class="welcome-card">
+      <div class="welcome-icon">👋</div>
+
+      <span class="welcome-label">PANEL PRINCIPAL</span>
+
+      <h1>
+        ¡Bienvenido, {{ usuario()?.nombre }}!
+      </h1>
+
+      <p>
+        Has iniciado sesión correctamente.
+        Tu sesión está siendo administrada de forma segura.
+      </p>
+
+      <div class="user-information">
+        <span>Correo electrónico</span>
+        <strong>{{ usuario()?.correo }}</strong>
+      </div>
+
+      <div class="session-status">
+        <span class="status-indicator"></span>
+        Sesión activa
+      </div>
+
+      @if (errorMessage()) {
+        <div class="error-message" role="alert">
+          {{ errorMessage() }}
+        </div>
+      }
+    </div>
+
+  </section>
+
+  <footer class="dashboard-footer">
+    Sistema de autenticación Angular + PHP
+  </footer>
+
+</main>

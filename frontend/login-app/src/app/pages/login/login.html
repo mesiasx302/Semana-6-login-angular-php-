@@ -1,0 +1,64 @@
+
+<main class="login-container">
+  <section class="login-card">
+
+    <div class="login-header">
+      <div class="login-icon">🔐</div>
+      <h1>Bienvenido</h1>
+      <p>Ingresa tus credenciales para continuar</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label for="correo">Correo electrónico</label>
+
+        <input
+          id="correo"
+          type="email"
+          formControlName="correo"
+          placeholder="ejemplo@correo.com"
+          autocomplete="username"
+        />
+
+        @if (loginForm.controls.correo.touched &&
+             loginForm.controls.correo.invalid) {
+          <small>Introduce un correo electrónico válido.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Introduce tu contraseña"
+          autocomplete="current-password"
+        />
+
+        @if (loginForm.controls.password.touched &&
+             loginForm.controls.password.invalid) {
+          <small>La contraseña debe tener al menos 6 caracteres.</small>
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <div class="error-message" role="alert">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Iniciando sesión...' : 'Iniciar sesión' }}
+      </button>
+
+    </form>
+
+    <footer>
+      Sistema de autenticación seguro
+    </footer>
+
+  </section>
+</main>

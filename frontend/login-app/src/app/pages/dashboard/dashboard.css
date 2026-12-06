@@ -1,0 +1,144 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.dashboard-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f3f6fb;
+  font-family: Arial, sans-serif;
+}
+
+.dashboard-header {
+  min-height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #172b4d;
+  color: white;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.brand-icon {
+  font-size: 25px;
+}
+
+.logout-button {
+  padding: 11px 20px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.logout-button:hover:not(:disabled) {
+  background: rgb(255 255 255 / 15%);
+}
+
+.logout-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.welcome-section {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 35px 20px;
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 650px;
+  padding: 45px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 10px 35px rgb(23 43 77 / 8%);
+}
+
+.welcome-icon {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.welcome-label {
+  color: #2864a5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.welcome-card h1 {
+  margin: 15px 0;
+  color: #172b4d;
+  font-size: 30px;
+}
+
+.welcome-card p {
+  color: #718096;
+  line-height: 1.7;
+}
+
+.user-information {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 30px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #f3f6fb;
+}
+
+.user-information span {
+  color: #718096;
+  font-size: 13px;
+}
+
+.user-information strong {
+  color: #26364d;
+}
+
+.session-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 25px;
+  color: #16834a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status-indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #20b56b;
+}
+
+.error-message {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #c62828;
+}
+
+.dashboard-footer {
+  padding: 20px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+}
